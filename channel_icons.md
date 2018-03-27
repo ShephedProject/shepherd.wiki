@@ -6,6 +6,6 @@ In order to download and install the channel icons, just run shepherd with:
 and follow the questions/prompts.
 
 Note that there are some logos for regional folks with stations like Prime, WIN, Southern Cross etc., but there is most certainly a lot more choice/styles available for capital cities.
-If you have some logos for these areas, feel free to tell us about them in the mailing list or by lodging a "New Ticket" (top right of this page).
+If you have some logos for these areas, feel free to tell us about them in the mailing list or by lodging a "New Issue" (issues tab at the top, green button to create).
 
 For a full list of themes/channels, see https://github.com/ShephedProject/shepherd/blob/master/logo_list.txt
