@@ -466,7 +466,7 @@ For further information, please see [the FAQ](FAQ).
 
 ## JavaScript
 
-** Currently, no Shepherd component requires JavaScript support. **
+### Currently, no Shepherd component requires JavaScript support.
 
 As such, we *don't recommend* you bother trying to install the Perl JavaScript module, because it's such an enormous pain in the butt. However, it is possible that it may be required again by some component in the future, and if this occurs, then Shepherd installations without JavaScript may start receiving data of poorer quality.
 
