@@ -1,5 +1,3 @@
-# flag_aus_hdtv
-
 By default, Shepherd will run the flag_aus_hdtv postprocessor to postprocess programming guide High Definition TV (HDTV) programme guide information.
 This postprocessor is necessary as the vast majority of data sources don't provide meainingful (or reliable) HDTV programming information.
 

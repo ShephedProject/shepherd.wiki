@@ -1,4 +1,4 @@
-# High Definition Television (HDTV)
+_Old Information - this page exists from a time when the simulcasts were new; it probably no longer applies_
 
 This page is how to get the best out of Shepherd and MythTV for HDTV.
 

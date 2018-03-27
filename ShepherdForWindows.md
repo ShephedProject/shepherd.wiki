@@ -1,6 +1,3 @@
-
-
-# Installing Cygwin and Shepherd for Windows
 The Shepherd developers have not tested on Windows, but users have reported installing it successfully by following these steps.
 
 ## Cygwin Installation

@@ -1,7 +1,3 @@
-# Security for Debian Based Distributions 2
-
-[SecurityDebian Earlier Version]
-
 This hopefully limits the run time to one hour, disk usage to 100MB, write access to /home/shepherd, processes limit to 20 and increase latency with nice.  Maybe also limits cpu time to one hour, limit memory to 200k and create file size limited to 20MB but these might not work. It also uses a restricted shell.
 
 It would be nice if it was possible to limit cpu % with maybe usleeps for frame capture devices, limit read access / programs executable without a chroot jail, disk quota for diskusage and limit network usage.

@@ -1,6 +1,3 @@
-
-# XMLTV IDs
-
 *Note*: Most users should no longer have to worry about XMLTV IDs, as Shepherd's new *Guided Channel Selection* takes care of this for you.
 
 ## What the frick are XMLTV IDs?

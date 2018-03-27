@@ -1,5 +1,3 @@
-# imdb_augment_data
-
 By default, Shepherd will run the imdb_augment_data postprocessor to augments programme guide information with that gathered from IMDb.
 imdb_augment_data makes use of a local cache file to minimize the amount of web requests to IMDb, remembering what queries it has asked previously and what the results of those queries were.
 

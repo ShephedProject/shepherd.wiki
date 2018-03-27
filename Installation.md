@@ -1,7 +1,3 @@
-
-
-# Installation
-
 We [do not recommend running Shepherd as root](Security).
 
 Windows users: [see here](ShepherdForWindows).

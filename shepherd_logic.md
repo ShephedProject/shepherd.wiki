@@ -1,6 +1,3 @@
-# Shepherd
-
-
 Shepherd is an attempt to reconcile many different tv_grab_au scripts and make one cohesive reliable data set.
 
 It works by calling a series of scripts that grab data from a large variety of sources, and then analysing the resulting XML data sets and determining which of the many is the most reliable.

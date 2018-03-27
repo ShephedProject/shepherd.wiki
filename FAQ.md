@@ -1,5 +1,3 @@
-# Shepherd FAQ
-
 *No. 1 Troubleshooting Question*: If you've been using Shepherd a while but some of the data looks wrong, you want [this question](FAQ#Someofmyguidedatalookswrong.HowcanIdiagnosetheproblem).
 
 ## About Shepherd?

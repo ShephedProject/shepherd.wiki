@@ -1,5 +1,3 @@
-# Channel Icons
-
 Shepherd knows about a few channel icon themes and automates the download and installation of both Free-to-Air and PayTV channel icons.
 In order to download and install the channel icons, just run shepherd with:
 ```

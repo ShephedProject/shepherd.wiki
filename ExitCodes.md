@@ -1,4 +1,3 @@
-# Shepherd Component Exit Codes
 ### A guide for devs
 The following is a list of recommended exit codes for grabbers. The only compulsory part (at the moment) is that components exit with 0 to signal success: if they do, Shepherd will parse their output; if they don't, Shepherd will ignore their output and flag the component as having failed.
 

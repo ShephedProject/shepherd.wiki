@@ -1,5 +1,3 @@
-# Policies
-
 Policies are implemented throughout Shepherd to control the logic on choosing if there is sufficient data or how to merge overlapping programme data.
 
 ## Grabbing policies

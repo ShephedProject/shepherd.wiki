@@ -1,5 +1,3 @@
-# Shepherd
-
 Shepherd delivers reliable, high-quality Australian TV guide data (EPG).
 
 ### Background

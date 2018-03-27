@@ -1,5 +1,3 @@
-# Securing Shepherd with AppArmor
-
 *Note*: Please update the profile below if you find ways to improve it! There will no doubt be extra lines required for different Linux distributions.
 
 [AppArmor](http://www.novell.com/documentation/apparmor/book_opensuse_aaquick21_start/index.html?page=/documentation/apparmor/book_opensuse_aaquick21_start/data/article_book_book_opensuse_aaquick_start.html) is an application that allows you to limit what programs that run on your system can do. Shepherd is an ideal candidate for AppArmor, because it auto-updates: armoring allows you to protect against the chance that in the future it (or one of its components) will do Something Bad.
