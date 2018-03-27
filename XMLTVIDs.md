@@ -20,11 +20,11 @@ The most common problem is ending up with MythTV having one set of XMLTV IDs for
 ## The simplest way from A to B
 
 The easiest way to set this up is to use Guided Channel Selection:
-1.Run _mythtv-setup_, go into the _Channel Editor_, and use the _Channel Scanner_.
-1.Hopefully you now have a long list of channels. You may delete any channels you don't want (guide channels are pretty useless), or rename them, if you like.
-1.If you haven't already installed Shepherd, do that now.
-1.Configure Shepherd (*~/.shepherd/tv_grab_au --configure*). Say "yes" to Guided Channel Selection, and Shepherd will step through each of your MythTV channels, asking you to match it to a guide data channel.
-1.At the end of configuration, confirm that you want these changes to take effect. Shepherd will update your MythTV channels with XMLTV IDs.
+1. Run _mythtv-setup_, go into the _Channel Editor_, and use the _Channel Scanner_.
+1. Hopefully you now have a long list of channels. You may delete any channels you don't want (guide channels are pretty useless), or rename them, if you like.
+1. If you haven't already installed Shepherd, do that now.
+1. Configure Shepherd (*~/.shepherd/tv_grab_au --configure*). Say "yes" to Guided Channel Selection, and Shepherd will step through each of your MythTV channels, asking you to match it to a guide data channel.
+1. At the end of configuration, confirm that you want these changes to take effect. Shepherd will update your MythTV channels with XMLTV IDs.
 
 ## Choosing XMLTV IDs
 

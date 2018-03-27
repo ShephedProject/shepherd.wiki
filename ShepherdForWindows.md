@@ -4,7 +4,7 @@
 The Shepherd developers have not tested on Windows, but users have reported installing it successfully by following these steps.
 
 ## Cygwin Installation
-1.Download setup.exe from the Cygwin site:
+1. Download setup.exe from the Cygwin site:
 ```
 http://www.cygwin.com/setup.exe
 ```
@@ -13,14 +13,14 @@ http://www.cygwin.com/setup.exe
 For Chrome, this is the default.
 
 
-1.Execute the setup.exe that you downloaded, by typing Windows-R, and then:
+1. Execute the setup.exe that you downloaded, by typing Windows-R, and then:
 ```
 "%USERPROFILE%\My Documents\Downloads\setup.exe" -dq -R c:\cygwin -s http://mirror.aarnet.edu.au/pub/sourceware/cygwin -O -P perl -P make -P gcc4 -P wget
 ```
  The setup program will download and install some mandatory packages as well as the extra ones you listed.  This will take about 10 minutes.  At the end, it might show an error "cygutils.sh exit code 127", but this can be ignored.  Or, the setup program might simply close.
 
 
-1.Copy the setup.exe to the cygwin directory for safe-keeping:
+1. Copy the setup.exe to the cygwin directory for safe-keeping:
   Windows-R
 ```
 cmd /c copy "%USERPROFILE%\My Documents\Downloads\setup.exe" C:\Cygwin\usr\local\bin\
@@ -28,13 +28,13 @@ cmd /c copy "%USERPROFILE%\My Documents\Downloads\setup.exe" C:\Cygwin\usr\local
  If you ever need to install other packages, just drop to a cygwin terminal and run "setup".
 
 
-1.The Start menu should now have a new "Cygwin" program group with "Cygwin Terminal"
+1. The Start menu should now have a new "Cygwin" program group with "Cygwin Terminal"
 
 ## CPAN Module Installation
-1.Start the Cygwin Terminal: Start -> Cygwin -> Cygwin Terminal
+1. Start the Cygwin Terminal: Start -> Cygwin -> Cygwin Terminal
 
 
-1.Install CPAN modules:
+1. Install CPAN modules:
 ```
 cpan -i Module::Build CPAN::Meta::YAML ExtUtils::MakeMaker Date::Manip XML::Writer Lingua::EN::Numbers::Ordinate Lingua::Preferred Term::ProgressBar Unicode::String HTTP::Cache::Transparent HTML::TreeBuilder XML::Simple Sort::Versions Algorithm::Diff List::Compare Sort::Versions File::Slurp
 ```
@@ -43,14 +43,14 @@ cpan -i Module::Build CPAN::Meta::YAML ExtUtils::MakeMaker Date::Manip XML::Writ
 This can take 20 minutes or more.
 
 
-1.Install XML::Twig
+1. Install XML::Twig
 ```
 cpan -i XML::Twig
 ```
  When prompted (5 times), select defaults by pressing "enter".
 
 
-1.Insatll XMLTV from Official Site
+1. Insatll XMLTV from Official Site
 
 Note: The version of XMLTV on CPAN is too old for shepherd.
 ```
@@ -64,16 +64,16 @@ $ make install
 ```
 
 ## Shepherd Installation
-1.Start the Cygwin Terminal: Start -> Cygwin -> Cygwin Terminal
+1. Start the Cygwin Terminal: Start -> Cygwin -> Cygwin Terminal
 
 
-1.Prepare the directory and download Shepherd
+1. Prepare the directory and download Shepherd
 ```
 $ mkdir -p .shepherd/applications/shepherd
 $ cd .shepherd/applications/shepherd
 $ wget www.whuffy.com/shepherd/shepherd
 ```
-1.Run shepherd, using fully-qualified path to pull in the modules:
+1. Run shepherd, using fully-qualified path to pull in the modules:
 ```
 $ perl `pwd`/shepherd
 ```
@@ -87,26 +87,26 @@ Select "no" when asked for MythTV auto-configure.
 ```
 $ cd
 ```
-1.Disable mythtv module:
+1. Disable mythtv module:
 ```
 $ ~/.shepherd/shepherd --disable Shepherd/MythTV.pm
 ```
-1.Check shepherd:
+1. Check shepherd:
 ```
 ~/.shepherd/shepherd --check
 ```
-1.Grab data for the first time:
+1. Grab data for the first time:
 ```
 ~/.shepherd/shepherd --noupdate
 ```
 
 ## Make a Scheduled Task
-1.Launch Task Scheduler
+1. Launch Task Scheduler
 
 Start -> Control Panel -> Performance and Maintenance -> Scheduled Tasks
 
 
-1.Create a new "check" task using the wizard
+1. Create a new "check" task using the wizard
 
 Add Scheduled Task -> Next -> Browse -> C:\cygwin\bin\mintty.exe
 
@@ -137,7 +137,7 @@ C:\cygwin\bin\mintty.exe --hold --exec /bin/sh -c 'PATH=$PATH:/usr/bin ~/.shephe
 Enter your credentials
 
 
-1.Manually run the task
+1. Manually run the task
 
 Return to the scheduler.
 
@@ -146,7 +146,7 @@ Right-click on the new task and select "run"
 Check that it runs correctly.
 
 
-1.Adjust the task to final state
+1. Adjust the task to final state
 
 Right-click on the task to edit the properties
 

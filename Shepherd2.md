@@ -6,13 +6,13 @@
 
 ## PROCESS
 
-1.Input
-1.Predict
-1.Validate
-1.Augment
-1.Postprocess
-1.Cache
-1.Output
+1. Input
+1. Predict
+1. Validate
+1. Augment
+1. Postprocess
+1. Cache
+1. Output
 
 ## STRATEGY
 
