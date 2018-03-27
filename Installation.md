@@ -95,7 +95,7 @@ tv_grab_au --component-set augment_timezone:timeoffset=Auto
 ```
 1. Periodically run Shepherd. You'll probably want to create a cron job for this, which can simply call `tv_grab_au`. This will eventually produce the file `~/.shepherd/output.xmltv`. You'll need to copy that to your MythTV box somehow.
 1. Have MythTV read in output.xmltv via *mythfilldatabase*. The correct format for this command depends on your MythTV version, but currently it is:
-{{{ 
+```
 mythfilldatabase --update --file --sourceid 1 --xmlfile ~/.shepherd/output.xmltv.
 ```
 
@@ -128,7 +128,7 @@ In `local_conf.py` set the `XMLTV_GRABBER`
 `XMLTV_GRABBER = '/home/tv/.shepherd/tv_grab_au --timeoffset=Auto'`
 (or `/usr/bin/tv_grab_au` if you have set the symlink)
 If you have existing xmltv channel id set, use the ones you have already set when running 
-{{{ 
+```
 ~/.shepherd/shepherd --configure
 ```
 Otherwise use any channel id you choose.
@@ -296,7 +296,7 @@ Some (but not all) of the mandatory modules can be installed with:
 ```
 sudo emerge -av xmltv Algorithm-Diff Digest-SHA1 dev-perl/HTTP-Cache-Transparent dev-perl/XML-DOM Sort-Versions
 ```
-For the rest, you can use [g-cpan](http://www.gentoo.org/proj/en/perl/g-cpan.xml) (e.g. "sudo g-cpan -i List::Compare"). You may wish to use[eix](http://gentoo-portage.com/app-portage/eix) to search for new ebuilds before installing (e.g. "eix -s List::Compare").
+For the rest, you can use [g-cpan](http://www.gentoo.org/proj/en/perl/g-cpan.xml) (e.g. "sudo g-cpan -i List::Compare"). You may wish to use [eix](http://gentoo-portage.com/app-portage/eix) to search for new ebuilds before installing (e.g. "eix -s List::Compare").
 
 Alternately, you can use the [non-distribution specific method](Installation#Non-DistributionSpecific).
 
