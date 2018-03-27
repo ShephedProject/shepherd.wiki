@@ -12,7 +12,7 @@ Windows users: [see here](ShepherdForWindows).
 
 2. Download Shepherd:
 ```
-wget 'http://www.whuffy.com/shepherd/shepherd'
+wget 'https://raw.githubusercontent.com/ShephedProject/shepherd/master/applications/shepherd'
 ```
 3. Run it:
 ```
