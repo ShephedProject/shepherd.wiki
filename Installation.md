@@ -7,53 +7,51 @@ We [do not recommend running Shepherd as root](Security).
 Windows users: [see here](ShepherdForWindows).
 
 ### Steps
-1.*[MythTV users only]* Install and configure MythTV first. In _mythtv-setup_ -> _3. Video Sources_ -> _(your video source)_ -> _Listings grabber_, select *No grabber*. Perform a channel scan: _mythtv-setup_ -> _5. Channel Editor_ -> _Channel Scanner_.
+1. **MythTV users only** Install and configure MythTV first. In `mythtv-setup` -> `3. Video Sources` -> `(your video source)` -> `Listings grabber`, select *No grabber*. Perform a channel scan: `mythtv-setup` -> `5. Channel Editor` -> `Channel Scanner`.
 
 
-1.Download Shepherd:
+2. Download Shepherd:
 ```
 wget 'http://www.whuffy.com/shepherd/shepherd'
 ```
-1.Run it:
+3. Run it:
 ```
 perl shepherd
 ```
- If Shepherd won't run because a "mandatory module" is not found, install it (see "[Perl Dependencies](Installation#PerlDependencies)") and try again. You may have to install several mandatory Perl modules before Shepherd can run.
+If Shepherd won't run because a "mandatory module" is not found, install it (see "[Perl Dependencies](Installation#PerlDependencies)") and try again. You may have to install several mandatory Perl modules before Shepherd can run.
 
-Shepherd will now install itself and its components (probably into _~/.shepherd/_). Most likely, one or more components will fail due to missing Perl modules, but that's fine: we'll fix that later.
+Shepherd will now install itself and its components (probably into `~/.shepherd/`). Most likely, one or more components will fail due to missing Perl modules, but that's fine: we'll fix that later.
 
-
-1.Answer the configuration question to select your region.
-
-
-1.When asked if you want Guided Channel Selection, say *yes*.
+4. Answer the configuration question to select your region.
 
 
-1.Shepherd will step through each of your MythTV channels, asking you to choose appropriate guide data for each one. Some MythTV channels you won't want guide data for (e.g. radio channels, guide channels, duplicate channels); that's fine.
+5. When asked if you want Guided Channel Selection, say *yes*.
+
+6. Shepherd will step through each of your MythTV channels, asking you to choose appropriate guide data for each one. Some MythTV channels you won't want guide data for (e.g. radio channels, guide channels, duplicate channels); that's fine.
 
 If you are not a MythTV user, or Shepherd cannot access your MythTV, you will enter Advanced Channel Selection instead to manually enter [XMLTV IDs](XMLTVIDs) for each channel. 
 
 
-1.When asked to confirm that you want to create Shepherd's configuration file, say *yes*.
+7. When asked to confirm that you want to create Shepherd's configuration file, say *yes*.
 
 Shepherd will test its components. It's fine for now if some fail.
 
 
-1.Shepherd will ask if you would like to automatically configure MythTV. If you're a MythTV user, this is a good idea, because otherwise it's quite easy to get wrong. Say *yes*, and Shepherd will setup a _tv_grab_au_ symlink, register itself as the default grabber for MythTV, and add itself as a cron job so that your system runs it regularly.
+8. Shepherd will ask if you would like to automatically configure MythTV. If you're a MythTV user, this is a good idea, because otherwise it's quite easy to get wrong. Say *yes*, and Shepherd will setup a `tv_grab_au` symlink, register itself as the default grabber for MythTV, and add itself as a cron job so that your system runs it regularly.
 
 
-1.Shepherd will ask if you would like to install channel icons into MythTV. This is optional, and you can do it later if you prefer (with "tv_grab_au --set-icons"). If you say *yes*, Shepherd will step you through a variety of icon galleries to choose from.
+9. Shepherd will ask if you would like to install channel icons into MythTV. This is optional, and you can do it later if you prefer (with `tv_grab_au --set-icons`). If you say *yes*, Shepherd will step you through a variety of icon galleries to choose from.
 
 
-1.Shepherd will exit. For maximum functionality, you should now install any missing Perl modules required by components. How to do this varies depending on your distribution: see the [detailed instructions](Installation#PerlDependencies) and [why this is worth doing](FAQ#HowimportantisittoinstalltheoptionalPerlmodules). Essentially, you should attempt to install any modules that Shepherd complains are missing when you do this:
+10. Shepherd will exit. For maximum functionality, you should now install any missing Perl modules required by components. How to do this varies depending on your distribution: see the [detailed instructions](Installation#PerlDependencies) and [why this is worth doing](FAQ#HowimportantisittoinstalltheoptionalPerlmodules). Essentially, you should attempt to install any modules that Shepherd complains are missing when you do this:
 ```
 ~/.shepherd/shepherd --check
 ```
-1.To avoid confusion, delete the original Shepherd file you downloaded (leaving the newly installed version in _~/.shepherd/_).
+11. To avoid confusion, delete the original Shepherd file you downloaded (leaving the newly installed version in `~/.shepherd/`).
 
 
 
-Shepherd is now installed. This means that when run, it will create a file of TV guide data (by default: _~/.shepherd/output.xmltv_). It also creates a log file at _~/.shepherd/log/shepherd.log_. Most users want this guide data to be regularly fed to another program: see the relevant section below on integration with [MythTV](Installation#IntegrationwithMythTV), [Freevo](Installation#IntegrationwithFreevo), or [EyeTV](Installation#IntegrationwithEyeTV).
+Shepherd is now installed. This means that when run, it will create a file of TV guide data (by default: `~/.shepherd/output.xmltv`). It also creates a log file at `~/.shepherd/log/shepherd.log`. Most users want this guide data to be regularly fed to another program: see the relevant section below on integration with [MythTV](Installation#IntegrationwithMythTV), [Freevo](Installation#IntegrationwithFreevo), or [EyeTV](Installation#IntegrationwithEyeTV).
 
 ### Which user?
 It's no longer important to choose the "right" user to install Shepherd. (In previous versions, we asked MythTV users to ensure Shepherd's user matched that of MythTV. But this could be tricky to figure out, so we changed it.)
@@ -69,7 +67,7 @@ Shepherd now has the ability to auto-configure MythTV for you, which eliminates 
 ```
 This will register Shepherd as 'tv_grab_au' on your system (by creating a symbolic link, usually in /usr/bin/), register itself with MythTV as the default grabber, and set up a cron job so that your system regularly invokes Shepherd in order to regularly download up-to-date guide data.
 
-Following configuration, MythTV should begin using Shepherd to obtain guide data within a few minutes. (In MythTV frontend -> _Information Center_ -> _System Status_ -> _Listings Status_, you should see "Mythfilldatabase is currently running.) It can take a while for Shepherd to complete its first run, even two or three hours.
+Following configuration, MythTV should begin using Shepherd to obtain guide data within a few minutes. (In MythTV frontend -> `Information Center` -> `System Status` -> `Listings Status`, you should see "Mythfilldatabase is currently running.) It can take a while for Shepherd to complete its first run, even two or three hours.
 
 Note: this routine requires [sudo](http://www.gratisoft.us/sudo/) be available for the user. It is not required for any further shepherd running, so can be temporarily enabled if preferred. Information on configuring sudo can be found in the [sudo manpage](http://www.gratisoft.us/sudo/man/sudoers.html) or [here](http://www.go2linux.org/sudoers-how-to).
 
@@ -90,13 +88,13 @@ You can also use these commands to modify Shepherd's output file (~/.shepherd/ou
 
 ### Running Shepherd on a remote system to MythTV
 It is possible to run Shepherd on one system and feed the resulting guide data to your MythTV box. In this case, you should:
-1.Install Shepherd on the remote system. You will be unable to use "Guided" channel selection, and need to make sure that the XMLTV IDs you assign to each channel match those you have specified in MythTV. When Shepherd asks if you want to auto-configure MythTV, say no.
-1.Tell the *augment_timezone* component to add timezones to your guide data, which it won't do by default if it can't figure out which version of MythTV you have:
+1. Install Shepherd on the remote system. You will be unable to use "Guided" channel selection, and need to make sure that the XMLTV IDs you assign to each channel match those you have specified in MythTV. When Shepherd asks if you want to auto-configure MythTV, say no.
+1. Tell the `augment_timezone` component to add timezones to your guide data, which it won't do by default if it can't figure out which version of MythTV you have:
 ```
 tv_grab_au --component-set augment_timezone:timeoffset=Auto
 ```
-1.Periodically run Shepherd. You'll probably want to create a cron job for this, which can simply call "tv_grab_au". This will eventually produce the file _~/.shepherd/output.xmltv_. You'll need to copy that to your MythTV box somehow.
-1.Have MythTV read in output.xmltv via *mythfilldatabase*. The correct format for this command depends on your MythTV version, but currently it is:
+1. Periodically run Shepherd. You'll probably want to create a cron job for this, which can simply call `tv_grab_au`. This will eventually produce the file `~/.shepherd/output.xmltv`. You'll need to copy that to your MythTV box somehow.
+1. Have MythTV read in output.xmltv via *mythfilldatabase*. The correct format for this command depends on your MythTV version, but currently it is:
 {{{ 
 mythfilldatabase --update --file --sourceid 1 --xmlfile ~/.shepherd/output.xmltv.
 ```
@@ -106,29 +104,29 @@ If you use multiple sources (e.g. free to air plus cable TV), then you can run a
 
 *MythTV versions 0.25+*
 ```
-1.* * * * tv_grab_au && mythfilldatabase --update --file --sourceid 1 --xmlfile ~/.shepherd/output.xmltv && mythfilldatabase --update --file --sourceid 2 --xmlfile ~/.shepherd/output.xmltv
+* * * * tv_grab_au && mythfilldatabase --update --file --sourceid 1 --xmlfile ~/.shepherd/output.xmltv && mythfilldatabase --update --file --sourceid 2 --xmlfile ~/.shepherd/output.xmltv
 ```
 
 *MythTV versions 0.21 to 0.24*
 ```
-1.* * * * tv_grab_au --quiet && mythfilldatabase --update --file 1 ~/.shepherd/output.xmltv --quiet && mythfilldatabase --update --file 2 ~/.shepherd/output.xmltv --quiet
+* * * * tv_grab_au --quiet && mythfilldatabase --update --file 1 ~/.shepherd/output.xmltv --quiet && mythfilldatabase --update --file 2 ~/.shepherd/output.xmltv --quiet
 ```
-Here _mythfilldatabase_ is invoked twice, once for each source. The "_--update_" option prevents MythTV from creating channels on the wrong source.
+Here `mythfilldatabase` is invoked twice, once for each source. The "`--update`" option prevents MythTV from creating channels on the wrong source.
 
 *Note for Ubuntu users*: Be aware of [this bug](https://bugs.launchpad.net/ubuntu/+source/cron/+bug/151231), which can cause silent failure of cron jobs on systems with no mail transport installed.
 
 ### The old method
 
-The alternative to a cron job is to have MythTV automatically run Shepherd, via _Utilities/Setup_ -> _Setup_ -> _General_ -> _Mythfilldatabase_ -> "Automatically run mythfilldatabase" in mythfrontend.
+The alternative to a cron job is to have MythTV automatically run Shepherd, via `Utilities/Setup` -> `Setup` -> `General` -> `Mythfilldatabase` -> "Automatically run mythfilldatabase" in mythfrontend.
 
-This is *no longer recommended*. The main problem is that MythTV may not invoke Shepherd as the user you expect: it might be your own user, it might be _mythtv_, or it might be root, depending on your system. This can lead to Bad Things, such as root creating files that your regular Shepherd user cannot modify.
+This is *no longer recommended*. The main problem is that MythTV may not invoke Shepherd as the user you expect: it might be your own user, it might be `mythtv`, or it might be root, depending on your system. This can lead to Bad Things, such as root creating files that your regular Shepherd user cannot modify.
 
 ## Integration with Freevo
 
 Freevo will use the Shepherd data with a little alteration.
-In local_conf.py set the XMLTV_GRABBER
-XMLTV_GRABBER = '/home/tv/.shepherd/tv_grab_au --timeoffset=Auto'
-(or /usr/bin/tv_grab_au if you have set the symlink)
+In `local_conf.py` set the `XMLTV_GRABBER`
+`XMLTV_GRABBER = '/home/tv/.shepherd/tv_grab_au --timeoffset=Auto'`
+(or `/usr/bin/tv_grab_au` if you have set the symlink)
 If you have existing xmltv channel id set, use the ones you have already set when running 
 {{{ 
 ~/.shepherd/shepherd --configure
@@ -142,28 +140,28 @@ freevo tv_grab
 ## Integration with EyeTV
 
 Beginning with EyeTV version 3.0.1, EyeTV can use xmltv files as its source for channel and program guide data.  However, it is quite picky about how those files must be presented, so it won't quite work "out-of-the-box" with Shepherd.  To integrate Shepherd with EyeTV, you need to do the following:
-1.install and configure Shepherd
-1.install and launch EyeTV
-1.in EyeTV's Preferences, select "None" as the TV guide service
-1.download the XMLTV DTD and save it (using the file name "xmltv.dtd") in your .shepherd directory
+1. install and configure Shepherd
+1. install and launch EyeTV
+1. in EyeTV's Preferences, select "None" as the TV guide service
+1. download the XMLTV DTD and save it (using the file name "xmltv.dtd") in your .shepherd directory
 ```
 cd ~/.shepherd
 wget http://xmltv.cvs.sourceforge.net/*checkout*/xmltv/xmltv/xmltv.dtd
 ```
-1.EyeTV won't recognise the default output file suffix of ".xmltv", so configure Shepherd to produce an output file with the suffix ".xml", e.g.
+1. EyeTV won't recognise the default output file suffix of ".xmltv", so configure Shepherd to produce an output file with the suffix ".xml", e.g.
 ```
 ./tv_grab_au --component-set shepherd:output=output.xml
 ```
-1.now run (or re-run) Shepherd
+1. now run (or re-run) Shepherd
 ```
 ./tv_grab_au
 ```
-1.open the resulting .xml file with EyeTV, either by dragging and dropping in the finder or using the following command line:
+1. open the resulting .xml file with EyeTV, either by dragging and dropping in the finder or using the following command line:
 ```
 open -a EyeTV.app output.xml
 ```
-1.in EyeTV, set up each channel in your list to use the xmltv guide information (in the Channels list, select xmltv, and choose the matching channel name from the list)
-1.you should now see your download xmltv information when you view the Program Guide or your favourite channels list(s) in EyeTV.  xmltv information will also be used by any Smart Guides you have set up.
+1. in EyeTV, set up each channel in your list to use the xmltv guide information (in the Channels list, select xmltv, and choose the matching channel name from the list)
+1. you should now see your download xmltv information when you view the Program Guide or your favourite channels list(s) in EyeTV.  xmltv information will also be used by any Smart Guides you have set up.
 
 To periodically run Shepherd, set up a sequence of cron jobs, such as the following (these are spaced one hour apart to give Shepherd plenty of time to finish):
 ```
@@ -375,22 +373,22 @@ The biggest hassle is the version of XMLTV in CPAN - it's horribly out of date. 
 
 The process is:
 
-1.CPAN required modules for XMLTV:
+1. CPAN required modules for XMLTV:
 ```
 cpan Date::Manip XML::Twig
 ```
-1.CPAN recommended modules for XMLTV (I don't know if this helped at all, but I did it while I was attempting to make cpan XMLTV::Ask work):
+1. CPAN recommended modules for XMLTV (I don't know if this helped at all, but I did it while I was attempting to make cpan XMLTV::Ask work):
 ```
 cpan Unicode::String Lingua::EN::Numbers::Ordinate Lingua::Preferred Term::ProgressBar YAML
 ```
-1.Manually install XMLTV:
+1. Manually install XMLTV:
 ```
 http://sourceforge.net/projects/xmltv/files/latest/download?source=files
 tar jxf xmltv-<version>.tar.bz2
 perl Makefile.PL
 sudo make install
 ```
-1.CPAN remaining Shepherd modules:
+1. CPAN remaining Shepherd modules:
 ```
 cpan List::Compare Net::SSL Sort::Versions HTTP::Cache:Transparent JSON
 ```
@@ -420,7 +418,7 @@ cpan DateTime::Format::Strptime File::Basename File::Path GD HTML::Entities \
      LWP::ConnCache GD Digest::MD5 Archive::Zip IO::String \
      DateTime::Format::Strptime
 ```
-(Note: this list may not be up to date. If Shepherd complains about more missing modules, install those with _cpan <module>_ as described above.)
+(Note: this list may not be up to date. If Shepherd complains about more missing modules, install those with `cpan <module>` as described above.)
 
 It's safe to run these commands even if you have some modules installed; it will leave any previously-installed modules alone, so long as they're the most recent versions.
 
@@ -428,7 +426,7 @@ It's safe to run these commands even if you have some modules installed; it will
 
 XMLTV can also be downloaded from http://files.xmltv.org/.
 
-If you are unsure about whether you have XMLTV installed, run the command _perldoc XMLTV_ and see if there is any documentation on your system.  If there is, then it is already installed.
+If you are unsure about whether you have XMLTV installed, run the command `perldoc XMLTV` and see if there is any documentation on your system.  If there is, then it is already installed.
 
 XMLTV version 0.5.44 or later is recommended as it supports HDTV flags.
 
@@ -453,12 +451,12 @@ Shepherd automatically checks for new versions of itself and its components, dow
 It is possible to use a single installation of Shepherd to grab data for multiple sources (such as FTA & Foxtel in the following example).
 
 You can do this by using the following steps:
-1.Using mythtv-setup create two channel sources, one for FTA and another for Foxtel.
-1.Select tv_grab_au as the grabber for both of these sources
+1. Using mythtv-setup create two channel sources, one for FTA and another for Foxtel.
+1. Select tv_grab_au as the grabber for both of these sources
 
-1.Add cards and channels to the appropriate sources as required
-1.Configure shepherd to grab data for both the FTA and Foxtel channels that you have configured in Myth
-1.From a frontend, select setup -> general. On the last page you can schedule mythfilldatabase to be run automatically. This page also allows you to add parameters to the mythfilldatabase command line, to which you must add '--update'. This prevents Myth from adding the Foxtel channels to the FTA source, and vice-versa.
+1. Add cards and channels to the appropriate sources as required
+1. Configure shepherd to grab data for both the FTA and Foxtel channels that you have configured in Myth
+1. From a frontend, select setup -> general. On the last page you can schedule mythfilldatabase to be run automatically. This page also allows you to add parameters to the mythfilldatabase command line, to which you must add '--update'. This prevents Myth from adding the Foxtel channels to the FTA source, and vice-versa.
 
 Whilst Mythfilldatabase will call Shepherd twice (once for each source), data will only be downloaded once for both FTA and Foxtel during the first run, as Shepherd will automatically use cached data when run twice in a short period of time.
 
@@ -481,15 +479,15 @@ tv_grab_au --check
 
 ### Ubuntu Lucid 10.04 and later
 In Lucid, Ubuntu [removed](https://bugs.launchpad.net/ubuntu/+source/libjavascript-perl/+bug/569463) the Perl module JavaScript. To enable JavaScript in Ubuntu Lucid 10.04 and later, you must manually install two packages: libmozjs0d and libjavascript-perl.
-1.Visit http://launchpad.net/ubuntu/lucid/+package/libmozjs0d
-1.Under "Published Versions" click the link that matches your architecture (amd64, i386, etc).
-1.Under "Downloadable files" click the link for the .deb package
-1.Download the .deb file, run it, and click "Install Package." Exit when finished.
-1.Visit http://launchpad.net/ubuntu/+source/libjavascript-perl/1.14-1
-1.Under "Builds" click the link that matches your architecture (am64, i386, etc).
-1.Under "Built Files" click the link for the .deb package
-1.Download the .deb file, run it, and click "Install Package." Exit when finished. (*Ubuntu 11.10 and later:* This step may fail due to a missing dependency on 'perlapi-5.10.1'. If so, open a command line, navigate to the directory where you downloaded the libjavascript file, and enter "sudo dpkg -i --force depends <filename>", where <filename> will be something like libjavascript-perl_1.14-1_amd64.deb. This will, however, leave your system unable to 'apt-get upgrade' without Ubuntu complaining about unmet dependencies. I don't know a good solution for this.)
-1.(optional) To confirm you have JavaScript support, run _tv_grab_au --update_. The grabbers _rex_ and _news_ should install with no errors. You may also wish to _tv_grab_au --check_.
+1. Visit http://launchpad.net/ubuntu/lucid/+package/libmozjs0d
+1. Under "Published Versions" click the link that matches your architecture (amd64, i386, etc).
+1. Under "Downloadable files" click the link for the .deb package
+1. Download the .deb file, run it, and click "Install Package." Exit when finished.
+1. Visit http://launchpad.net/ubuntu/+source/libjavascript-perl/1.14-1
+1. Under "Builds" click the link that matches your architecture (am64, i386, etc).
+1. Under "Built Files" click the link for the .deb package
+1. Download the .deb file, run it, and click "Install Package." Exit when finished. (*Ubuntu 11.10 and later:* This step may fail due to a missing dependency on 'perlapi-5.10.1'. If so, open a command line, navigate to the directory where you downloaded the libjavascript file, and enter "sudo dpkg -i --force depends <filename>", where <filename> will be something like libjavascript-perl_1.14-1_amd64.deb. This will, however, leave your system unable to 'apt-get upgrade' without Ubuntu complaining about unmet dependencies. I don't know a good solution for this.)
+1. (optional) To confirm you have JavaScript support, run `tv_grab_au --update`. The grabbers `rex` and `news` should install with no errors. You may also wish to `tv_grab_au --check`.
 
 ### Suse 11.0
   The reason Javascript won't build is because the libjs .h files are in the wrong directory. A simple way of addressing this build issue is to temporarily add a symlink:
@@ -559,15 +557,15 @@ cpan -f C/CL/CLAESJAC/JavaScript-1.04.tar.gz
 ```
 
 ### RedHat Fedora
-If you're running a RedHat Fedora system, you can verify whether you have the required JavaScript perl module bindings _js_ and _js-devel_ through RPM:
+If you're running a RedHat Fedora system, you can verify whether you have the required JavaScript perl module bindings `js` and `js-devel` through RPM:
 ```
 # rpm -q js js-devel
 js-1.5-2.fc3
 js-devel-1.5-2.fc3
 ```
 
-Providing _rpm_ responds with something similar to above, the javascript library files are installed and you can proceed with installing the perl javascript bindings.
-If _rpm_ indicates the packages are not installed, you will need to install them from a RPM repository.  [rpmfind.net] can be useful here:
+Providing `rpm` responds with something similar to above, the javascript library files are installed and you can proceed with installing the perl javascript bindings.
+If `rpm` indicates the packages are not installed, you will need to install them from a RPM repository.  [rpmfind.net] can be useful here:
  * http://rpmfind.net/linux/rpm2html/search.php?query=js-devel
  * http://rpmfind.net/linux/rpm2html/search.php?query=js
 
