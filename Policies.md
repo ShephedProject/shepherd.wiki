@@ -6,7 +6,8 @@ Policies are implemented throughout Shepherd to control the logic on choosing if
 
 The following default policies are used when grabbing data and determining if there is any missing data.
 
-To override the defaults, you may manually add a configuration directive into your local _~/.shepherd/shepherd.conf_ configuration file.[[BR]]
+To override the defaults, you may manually add a configuration directive into your local _~/.shepherd/shepherd.conf_ configuration file.
+
 Note that we strongly discourage changing of default values unless you are really sure you know what you are doing! If you put some invalid syntax in the config file, shepherd may not work any more. If you get stuck, delete the _~/.shepherd/shepherd.conf_ configuration file and run _~/.shepherd/shepherd --configure_ to rebuild it.
 
 ```
@@ -46,7 +47,8 @@ $policy{max_programme_length} = (8 * 60 * 60);  # 8 hours
 
 The following default policies are used when reconciling data from multiple grabbers:
 
-To override the defaults, you may manually add a configuration directive into your local _~/.shepherd/reconcilers/reconciler_mk2/reconciler_mk2.config_ configuration file in the _setting_override_ section.[[BR]]
+To override the defaults, you may manually add a configuration directive into your local _~/.shepherd/reconcilers/reconciler_mk2/reconciler_mk2.config_ configuration file in the _setting_override_ section.
+
 We strongly discourage changing of default values unless you are really sure you know what you are doing! If you put some invalid syntax in the config file, the reconciler may not work any more. If you get stuck, just delete the _~/.shepherd/reconcilers/reconciler_mk2/reconciler_mk2.config_ configuration file.
 
 ```

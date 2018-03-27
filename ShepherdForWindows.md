@@ -8,33 +8,51 @@ The Shepherd developers have not tested on Windows, but users have reported inst
 ```
 http://www.cygwin.com/setup.exe
 ```
- For IE and Firefox: Save to "My Documents" -> "Downloads"[[BR]][[BR]]For Chrome, this is the default.[[BR]][[BR]]
+ For IE and Firefox: Save to "My Documents" -> "Downloads"
+
+For Chrome, this is the default.
+
+
 1.Execute the setup.exe that you downloaded, by typing Windows-R, and then:
 ```
 "%USERPROFILE%\My Documents\Downloads\setup.exe" -dq -R c:\cygwin -s http://mirror.aarnet.edu.au/pub/sourceware/cygwin -O -P perl -P make -P gcc4 -P wget
 ```
- The setup program will download and install some mandatory packages as well as the extra ones you listed.  This will take about 10 minutes.  At the end, it might show an error "cygutils.sh exit code 127", but this can be ignored.  Or, the setup program might simply close.[[BR]][[BR]]
+ The setup program will download and install some mandatory packages as well as the extra ones you listed.  This will take about 10 minutes.  At the end, it might show an error "cygutils.sh exit code 127", but this can be ignored.  Or, the setup program might simply close.
+
+
 1.Copy the setup.exe to the cygwin directory for safe-keeping:
   Windows-R
 ```
 cmd /c copy "%USERPROFILE%\My Documents\Downloads\setup.exe" C:\Cygwin\usr\local\bin\
 ```
- If you ever need to install other packages, just drop to a cygwin terminal and run "setup".[[BR]][[BR]]
+ If you ever need to install other packages, just drop to a cygwin terminal and run "setup".
+
+
 1.The Start menu should now have a new "Cygwin" program group with "Cygwin Terminal"
 
 ## CPAN Module Installation
-1.Start the Cygwin Terminal: Start -> Cygwin -> Cygwin Terminal[[BR]][[BR]]
+1.Start the Cygwin Terminal: Start -> Cygwin -> Cygwin Terminal
+
+
 1.Install CPAN modules:
 ```
 cpan -i Module::Build CPAN::Meta::YAML ExtUtils::MakeMaker Date::Manip XML::Writer Lingua::EN::Numbers::Ordinate Lingua::Preferred Term::ProgressBar Unicode::String HTTP::Cache::Transparent HTML::TreeBuilder XML::Simple Sort::Versions Algorithm::Diff List::Compare Sort::Versions File::Slurp
 ```
- When prompted, select defaults by pressing "enter".[[BR]][[BR]]This can take 20 minutes or more.[[BR]][[BR]]
+ When prompted, select defaults by pressing "enter".
+
+This can take 20 minutes or more.
+
+
 1.Install XML::Twig
 ```
 cpan -i XML::Twig
 ```
- When prompted (5 times), select defaults by pressing "enter".[[BR]][[BR]]
-1.Insatll XMLTV from Official Site[[BR]][[BR]]Note: The version of XMLTV on CPAN is too old for shepherd.
+ When prompted (5 times), select defaults by pressing "enter".
+
+
+1.Insatll XMLTV from Official Site
+
+Note: The version of XMLTV on CPAN is too old for shepherd.
 ```
 $ wget http://downloads.sourceforge.net/project/xmltv/xmltv/0.5.63/xmltv-0.5.63.tar.bz2
 $ tar -xjvf xmltv-0.5.63.tar.bz2
@@ -46,7 +64,9 @@ $ make install
 ```
 
 ## Shepherd Installation
-1.Start the Cygwin Terminal: Start -> Cygwin -> Cygwin Terminal[[BR]][[BR]]
+1.Start the Cygwin Terminal: Start -> Cygwin -> Cygwin Terminal
+
+
 1.Prepare the directory and download Shepherd
 ```
 $ mkdir -p .shepherd/applications/shepherd
@@ -57,7 +77,13 @@ $ wget www.whuffy.com/shepherd/shepherd
 ```
 $ perl `pwd`/shepherd
 ```
- [ignore "Caught a die()" errors][[BR]][[BR]]Note that this creates a symlink ~/.shepherd/shepherd that we will use from now on.[[BR]][[BR]]Choose appropriate location and channel details.[[BR]][[BR]]Select "no" when asked for MythTV auto-configure.
+ [ignore "Caught a die()" errors]
+
+Note that this creates a symlink ~/.shepherd/shepherd that we will use from now on.
+
+Choose appropriate location and channel details.
+
+Select "no" when asked for MythTV auto-configure.
 ```
 $ cd
 ```
@@ -75,14 +101,58 @@ $ ~/.shepherd/shepherd --disable Shepherd/MythTV.pm
 ```
 
 ## Make a Scheduled Task
-1.Launch Task Scheduler[[BR]][[BR]]Start -> Control Panel -> Performance and Maintenance -> Scheduled Tasks[[BR]][[BR]]
-1.Create a new "check" task using the wizard[[BR]][[BR]]Add Scheduled Task -> Next -> Browse -> C:\cygwin\bin\mintty.exe[[BR]][[BR]]Set Name: "Shepherd"[[BR]][[BR]]Set Frequency: Daily[[BR]][[BR]]-> Next[[BR]][[BR]]Set Start time: 2am[[BR]][[BR]]-> Next[[BR]][[BR]]Enter your credentials[[BR]][[BR]]-> Next[[BR]][[BR]]Click on "Open advanced properties"[[BR]][[BR]]Set Run:
+1.Launch Task Scheduler
+
+Start -> Control Panel -> Performance and Maintenance -> Scheduled Tasks
+
+
+1.Create a new "check" task using the wizard
+
+Add Scheduled Task -> Next -> Browse -> C:\cygwin\bin\mintty.exe
+
+Set Name: "Shepherd"
+
+Set Frequency: Daily
+
+-> Next
+
+Set Start time: 2am
+
+-> Next
+
+Enter your credentials
+
+-> Next
+
+Click on "Open advanced properties"
+
+Set Run:
 ```
 C:\cygwin\bin\mintty.exe --hold --exec /bin/sh -c 'PATH=$PATH:/usr/bin ~/.shepherd/shepherd --check"
 ```
- Clear "Start in"[[BR]][[BR]]-> OK[[BR]][[BR]]Enter your credentials[[BR]][[BR]]
-1.Manually run the task[[BR]][[BR]]Return to the scheduler.[[BR]][[BR]]Right-click on the new task and select "run"[[BR]][[BR]]Check that it runs correctly.[[BR]][[BR]]
-1.Adjust the task to final state[[BR]][[BR]]Right-click on the task to edit the properties[[BR]][[BR]]On the "Settings" tab: stop if runs for more than 3 hours[[BR]][[BR]]On the "Task" tab: remove both "--check" and "--hold" from the "Run" option so that it becomes:
+ Clear "Start in"
+
+-> OK
+
+Enter your credentials
+
+
+1.Manually run the task
+
+Return to the scheduler.
+
+Right-click on the new task and select "run"
+
+Check that it runs correctly.
+
+
+1.Adjust the task to final state
+
+Right-click on the task to edit the properties
+
+On the "Settings" tab: stop if runs for more than 3 hours
+
+On the "Task" tab: remove both "--check" and "--hold" from the "Run" option so that it becomes:
 ```
 C:\cygwin\bin\mintty.exe --exec /bin/sh -c 'PATH=$PATH:/usr/bin ~/.shepherd/shepherd"
 ```

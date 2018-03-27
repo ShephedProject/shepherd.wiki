@@ -79,35 +79,48 @@ The problem maybe related to the slight differences between programs on channel 
 
 ### Automatically downscale HDTV with MythTV 0.20
 
-In *mythtv-setup*:[[BR]]
+In *mythtv-setup*:
+
 General -> Next (to last page) ->
 
 Enable Transcode before Commflag
 
-In *mythfrontend*:[[BR]]
+In *mythfrontend*:
+
 Utilities/Setup -> Setup -> TV Settings -> Recording Profiles -> Transcoders -> Autodetect from MPEG2 ->
 
-Disable Lossless transcoding (this enabled works well for commercial removal after you mark cut points)[[BR]]
-Enable Resize Video while transcoding[[BR]]
+Disable Lossless transcoding (this enabled works well for commercial removal after you mark cut points)
+
+Enable Resize Video while transcoding
+
 Next ->
 
-Width: 720[[BR]]
-Height: Auto[[BR]]
+Width: 720
+
+Height: Auto
+
 Next ->
 
-Codec:  MPEG-4[[BR]]
-(leave the rest at default, messing with it will likely cause problems)[[BR]]
+Codec:  MPEG-4
+
+(leave the rest at default, messing with it will likely cause problems)
+
 Next ->
 
-Codec: MP3[[BR]]
-Sampling rate: 48000[[BR]]
+Codec: MP3
+
+Sampling rate: 48000
+
 Finish -> Cancel (escape) -> Hardware DVB Encoders -> Default ->
 
-Enable auto-transcode after recording[[BR]]
+Enable auto-transcode after recording
+
 Next -> Finish
 
-Then in you *scheduled recordings*:[[BR]]
+Then in you *scheduled recordings*:
+
 Post Recording Processing ->
 
-Enable Transcode new recordings[[BR]]
+Enable Transcode new recordings
+
 Transcode using Autodetect

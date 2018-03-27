@@ -7,7 +7,9 @@ We [do not recommend running Shepherd as root](Security).
 Windows users: [see here](ShepherdForWindows).
 
 ### Steps
-1.*[MythTV users only]* Install and configure MythTV first. In _mythtv-setup_ -> _3. Video Sources_ -> _(your video source)_ -> _Listings grabber_, select *No grabber*. Perform a channel scan: _mythtv-setup_ -> _5. Channel Editor_ -> _Channel Scanner_.[[BR]][[BR]]
+1.*[MythTV users only]* Install and configure MythTV first. In _mythtv-setup_ -> _3. Video Sources_ -> _(your video source)_ -> _Listings grabber_, select *No grabber*. Perform a channel scan: _mythtv-setup_ -> _5. Channel Editor_ -> _Channel Scanner_.
+
+
 1.Download Shepherd:
 ```
 wget 'http://www.whuffy.com/shepherd/shepherd'
@@ -16,18 +18,40 @@ wget 'http://www.whuffy.com/shepherd/shepherd'
 ```
 perl shepherd
 ```
- If Shepherd won't run because a "mandatory module" is not found, install it (see "[Perl Dependencies](Installation#PerlDependencies)") and try again. You may have to install several mandatory Perl modules before Shepherd can run.[[BR]][[BR]]Shepherd will now install itself and its components (probably into _~/.shepherd/_). Most likely, one or more components will fail due to missing Perl modules, but that's fine: we'll fix that later.[[BR]][[BR]]
-1.Answer the configuration question to select your region.[[BR]][[BR]]
-1.When asked if you want Guided Channel Selection, say *yes*.[[BR]][[BR]]
-1.Shepherd will step through each of your MythTV channels, asking you to choose appropriate guide data for each one. Some MythTV channels you won't want guide data for (e.g. radio channels, guide channels, duplicate channels); that's fine.[[BR]][[BR]]If you are not a MythTV user, or Shepherd cannot access your MythTV, you will enter Advanced Channel Selection instead to manually enter [XMLTV IDs](XMLTVIDs) for each channel. [[BR]][[BR]]
-1.When asked to confirm that you want to create Shepherd's configuration file, say *yes*.[[BR]][[BR]]Shepherd will test its components. It's fine for now if some fail.[[BR]][[BR]]
-1.Shepherd will ask if you would like to automatically configure MythTV. If you're a MythTV user, this is a good idea, because otherwise it's quite easy to get wrong. Say *yes*, and Shepherd will setup a _tv_grab_au_ symlink, register itself as the default grabber for MythTV, and add itself as a cron job so that your system runs it regularly.[[BR]][[BR]]
-1.Shepherd will ask if you would like to install channel icons into MythTV. This is optional, and you can do it later if you prefer (with "tv_grab_au --set-icons"). If you say *yes*, Shepherd will step you through a variety of icon galleries to choose from.[[BR]][[BR]]
+ If Shepherd won't run because a "mandatory module" is not found, install it (see "[Perl Dependencies](Installation#PerlDependencies)") and try again. You may have to install several mandatory Perl modules before Shepherd can run.
+
+Shepherd will now install itself and its components (probably into _~/.shepherd/_). Most likely, one or more components will fail due to missing Perl modules, but that's fine: we'll fix that later.
+
+
+1.Answer the configuration question to select your region.
+
+
+1.When asked if you want Guided Channel Selection, say *yes*.
+
+
+1.Shepherd will step through each of your MythTV channels, asking you to choose appropriate guide data for each one. Some MythTV channels you won't want guide data for (e.g. radio channels, guide channels, duplicate channels); that's fine.
+
+If you are not a MythTV user, or Shepherd cannot access your MythTV, you will enter Advanced Channel Selection instead to manually enter [XMLTV IDs](XMLTVIDs) for each channel. 
+
+
+1.When asked to confirm that you want to create Shepherd's configuration file, say *yes*.
+
+Shepherd will test its components. It's fine for now if some fail.
+
+
+1.Shepherd will ask if you would like to automatically configure MythTV. If you're a MythTV user, this is a good idea, because otherwise it's quite easy to get wrong. Say *yes*, and Shepherd will setup a _tv_grab_au_ symlink, register itself as the default grabber for MythTV, and add itself as a cron job so that your system runs it regularly.
+
+
+1.Shepherd will ask if you would like to install channel icons into MythTV. This is optional, and you can do it later if you prefer (with "tv_grab_au --set-icons"). If you say *yes*, Shepherd will step you through a variety of icon galleries to choose from.
+
+
 1.Shepherd will exit. For maximum functionality, you should now install any missing Perl modules required by components. How to do this varies depending on your distribution: see the [detailed instructions](Installation#PerlDependencies) and [why this is worth doing](FAQ#HowimportantisittoinstalltheoptionalPerlmodules). Essentially, you should attempt to install any modules that Shepherd complains are missing when you do this:
 ```
 ~/.shepherd/shepherd --check
 ```
-1.To avoid confusion, delete the original Shepherd file you downloaded (leaving the newly installed version in _~/.shepherd/_).[[BR]][[BR]]
+1.To avoid confusion, delete the original Shepherd file you downloaded (leaving the newly installed version in _~/.shepherd/_).
+
+
 
 Shepherd is now installed. This means that when run, it will create a file of TV guide data (by default: _~/.shepherd/output.xmltv_). It also creates a log file at _~/.shepherd/log/shepherd.log_. Most users want this guide data to be regularly fed to another program: see the relevant section below on integration with [MythTV](Installation#IntegrationwithMythTV), [Freevo](Installation#IntegrationwithFreevo), or [EyeTV](Installation#IntegrationwithEyeTV).
 
