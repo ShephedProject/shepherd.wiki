@@ -18,7 +18,7 @@ Shepherd solved this problem by:
 In 2013, Australians have more options. [IceTV](http://www.icetv.com.au) won its legal battle and sells an EPG online; many hardware HTPC/PVR devices exist with inbuilt EPG; and the TV stations themselves broadcast an EPG via EIT, which although still somewhat error-ridden is improving considerably. Nevertheless, Shepherd remains a free, robust method of obtaining high-quality guide data, particularly for MythTV.
 
 ### Description / Features
-Shepherd knows the capabilities of each grabber and can make intelligent decisions about how and when to deploy them to maximize data quality and coverage. It analyses the output from each grabber to determine whether any further grabbers are required to obtain a full dataset of required channels, and employs postprocessors to further supplement the data with information from sources such as [IMDB](/wiki:imdb_augment_data/) and Metacritic.
+Shepherd knows the capabilities of each grabber and can make intelligent decisions about how and when to deploy them to maximize data quality and coverage. It analyses the output from each grabber to determine whether any further grabbers are required to obtain a full dataset of required channels, and employs postprocessors to further supplement the data with information from sources such as [IMDB](imdb_augment_data) and Metacritic.
 
 When switching between data sources, Shepherd is able to keep show names consistent. For example, if you're used to recording a programme called _"House"_ but a different data source names it _"House, M.D."_, Shepherd is able to identify the second name as a variation of the first, and automatically substitute the original in order to match any recording rules you have established.
 
