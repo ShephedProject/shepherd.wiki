@@ -6,9 +6,9 @@ Windows users: [see here](ShepherdForWindows).
 1. **MythTV users only** Install and configure MythTV first. In `mythtv-setup` -> `3. Video Sources` -> `(your video source)` -> `Listings grabber`, select *No grabber*. Perform a channel scan: `mythtv-setup` -> `5. Channel Editor` -> `Channel Scanner`.
 
 
-2. Download Shepherd: __TODO__ shouldn't use master
+2. Download Shepherd: 
 ```
-wget 'https://raw.githubusercontent.com/ShephedProject/shepherd/master/applications/shepherd'
+wget 'https://raw.githubusercontent.com/ShephedProject/shepherd/release/applications/shepherd'
 ```
 3. Run it:
 ```
