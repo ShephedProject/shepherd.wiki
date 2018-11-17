@@ -2,7 +2,7 @@ We [do not recommend running Shepherd as root](Security).
 
 Windows users: [see here](ShepherdForWindows).
 
-### Steps
+### Steps - New Installations
 1. **MythTV users only** Install and configure MythTV first. In `mythtv-setup` -> `3. Video Sources` -> `(your video source)` -> `Listings grabber`, select *No grabber*. Perform a channel scan: `mythtv-setup` -> `5. Channel Editor` -> `Channel Scanner`.
 
 
@@ -46,8 +46,20 @@ Shepherd will test its components. It's fine for now if some fail.
 11. To avoid confusion, delete the original Shepherd file you downloaded (leaving the newly installed version in `~/.shepherd/`).
 
 
-
 Shepherd is now installed. This means that when run, it will create a file of TV guide data (by default: `~/.shepherd/output.xmltv`). It also creates a log file at `~/.shepherd/log/shepherd.log`. Most users want this guide data to be regularly fed to another program: see the relevant section below on integration with [MythTV](Installation#IntegrationwithMythTV), [Freevo](Installation#IntegrationwithFreevo), or [EyeTV](Installation#IntegrationwithEyeTV).
+
+### Steps - Migrating from Whuffy and/or Patches
+
+1. Add the new source
+```
+~/.shepherd/shepherd --addsource https://raw.githubusercontent.com/ShephedProject/shepherd/release/,1
+```
+
+2. Remove old sources (optional, but recommended as Github contains all previously released components)
+
+    a) List existing sources with `~/.shepherd/shepherd --sources`
+
+    b) Remove any stale sources with `~/.shepherd/shepherd --delsource http://my.old/source` (or use `~/.shepherd/shepherd --delsource all` and re-do step 1)
 
 ### Which user?
 It's no longer important to choose the "right" user to install Shepherd. (In previous versions, we asked MythTV users to ensure Shepherd's user matched that of MythTV. But this could be tricky to figure out, so we changed it.)
