@@ -59,7 +59,12 @@ Shepherd is now installed. This means that when run, it will create a file of TV
 
     a) List existing sources with `~/.shepherd/shepherd --sources`
 
-    b) Remove any stale sources with `~/.shepherd/shepherd --delsource http://my.old/source` (or use `~/.shepherd/shepherd --delsource all` and re-do step 1)
+    b) Remove any stale sources with `~/.shepherd/shepherd --delsource http://my.old/source` (using `~/.shepherd/shepherd --delsource all` will not remove the original whuffy source until after an update from the Github source)
+
+### What if I want to keep Whuffy / Do I need to remove Whuffy?
+Short answer: as long as Github is listed before it in your sources list, it's not a problem but won't really help you.
+
+This Github repo contains all the code from Whuffy plus community additions/fixes/updates; Whuffy has not been updated in some time. Combined with how Shepherd handles multiple sources (first source listing a component wins), this source cannot be used as a secondary. The complete history was imported to here from Whuffy.
 
 ### Which user?
 It's no longer important to choose the "right" user to install Shepherd. (In previous versions, we asked MythTV users to ensure Shepherd's user matched that of MythTV. But this could be tricky to figure out, so we changed it.)
