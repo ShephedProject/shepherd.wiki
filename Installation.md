@@ -14,7 +14,7 @@ wget 'https://raw.githubusercontent.com/ShephedProject/shepherd/release/applicat
 ```
 perl shepherd
 ```
-If Shepherd won't run because a "mandatory module" is not found, install it (see "[Perl Dependencies](Installation#PerlDependencies)") and try again. You may have to install several mandatory Perl modules before Shepherd can run.
+If Shepherd won't run because a "mandatory module" is not found, install it (see "[Perl Dependencies](Installation#perl-dependencies)") and try again. You may have to install several mandatory Perl modules before Shepherd can run.
 
 Shepherd will now install itself and its components (probably into `~/.shepherd/`). Most likely, one or more components will fail due to missing Perl modules, but that's fine: we'll fix that later.
 
@@ -39,14 +39,14 @@ Shepherd will test its components. It's fine for now if some fail.
 9. Shepherd will ask if you would like to install channel icons into MythTV. This is optional, and you can do it later if you prefer (with `tv_grab_au --set-icons`). If you say *yes*, Shepherd will step you through a variety of icon galleries to choose from.
 
 
-10. Shepherd will exit. For maximum functionality, you should now install any missing Perl modules required by components. How to do this varies depending on your distribution: see the [detailed instructions](Installation#PerlDependencies) and [why this is worth doing](FAQ#HowimportantisittoinstalltheoptionalPerlmodules). Essentially, you should attempt to install any modules that Shepherd complains are missing when you do this:
+10. Shepherd will exit. For maximum functionality, you should now install any missing Perl modules required by components. How to do this varies depending on your distribution: see the [detailed instructions](Installation#perl-dependencies) and [why this is worth doing](FAQ#how-important-is-it-to-install-the-optional-perl-modules). Essentially, you should attempt to install any modules that Shepherd complains are missing when you do this:
 ```
 ~/.shepherd/shepherd --check
 ```
 11. To avoid confusion, delete the original Shepherd file you downloaded (leaving the newly installed version in `~/.shepherd/`).
 
 
-Shepherd is now installed. This means that when run, it will create a file of TV guide data (by default: `~/.shepherd/output.xmltv`). It also creates a log file at `~/.shepherd/log/shepherd.log`. Most users want this guide data to be regularly fed to another program: see the relevant section below on integration with [MythTV](Installation#IntegrationwithMythTV), [Freevo](Installation#IntegrationwithFreevo), or [EyeTV](Installation#IntegrationwithEyeTV).
+Shepherd is now installed. This means that when run, it will create a file of TV guide data (by default: `~/.shepherd/output.xmltv`). It also creates a log file at `~/.shepherd/log/shepherd.log`. Most users want this guide data to be regularly fed to another program: see the relevant section below on integration with [MythTV](Installation#integration-with-mythtv), [Freevo](installation#integration-with-freevo), or [EyeTV](Installation#integration-with-eyetv).
 
 ### Steps - Migrating from Whuffy and/or Patches
 
@@ -84,7 +84,7 @@ Following configuration, MythTV should begin using Shepherd to obtain guide data
 
 Note: this routine requires [sudo](http://www.gratisoft.us/sudo/) be available for the user. It is not required for any further shepherd running, so can be temporarily enabled if preferred. Information on configuring sudo can be found in the [sudo manpage](http://www.gratisoft.us/sudo/man/sudoers.html) or [here](http://www.go2linux.org/sudoers-how-to).
 
-For more information, see the [MythTV section of the FAQ](FAQ#MythTVrelated).
+For more information, see the [MythTV section of the FAQ](FAQ#mythtv-related).
 
 ### Manually feeding Shepherd data to MythTV
 You might want to manually load Shepherd data into MythTV if you think Shepherd ran successfully but for some reason the data isn't showing up in MythTV--perhaps your channels weren't configured correctly or something. So after changing things, you can reload the data with:
@@ -223,13 +223,13 @@ tv_grab_au --refill-mythtv
 
 Shepherd and its components rely on various third-party Perl modules. Some are mandatory, meaning that Shepherd won't run without them. Most, however, are optional, meaning that Shepherd can still operate without them, but some of its components (including grabbers) won't.
 
-You should install all the optional modules if possible, as this increases Shepherd's efficiency, reliability, and possibly the quality of the guide data it delivers. For more information, see [the FAQ](FAQ#HowimportantisittoinstalltheoptionalPerlmodules).
+You should install all the optional modules if possible, as this increases Shepherd's efficiency, reliability, and possibly the quality of the guide data it delivers. For more information, see [the FAQ](FAQ#how-important-is-it-to-install-the-optional-perl-modules).
 
 To see which Perl modules you're missing, do this:
 ```
 ~/.shepherd/shepherd --check
 ```
-If applicable, follow the distribution-specific instructions for [Debian-based](Installation#DebianBasedDistributions), [Fedora Core 6](Installation#FedoraCore6FC6), and [Gentoo](Installation#Gentoo). Alternately you can use the [general method](Installation#Non-DistributionSpecific).
+If applicable, follow the distribution-specific instructions for [Debian-based](Installation#debian-based-distributions), [Fedora Core 6](Installation#fedora-core-6-fc6), and [Gentoo](Installation#gentoo). Alternately you can use the [general method](Installation#non-distribution-specific).
 
 ### Ubuntu and other Debian-Based Distributions
 

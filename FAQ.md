@@ -78,7 +78,7 @@ Yes, in the _log/_ subdirectory of your Shepherd installation (usually _~/.sheph
 ### Why is Shepherd so slow?
 Shepherd spaces out its downloads to avoid overloading its data source web sites. Most of the time Shepherd is running, it's not doing anything at all: it's simply pausing between downloads. Many times in the past, excessive traffic has prompted online guides to take measures to block grabbers, and its essential for the benefit of all users that Shepherd play nice.
 
-Since Shepherd runs in the background, how long it takes makes no difference. If you'd like it to complete faster, though, you may use [the "--mode" option](FAQ#CanImakeShepherdfaster).
+Since Shepherd runs in the background, how long it takes makes no difference. If you'd like it to complete faster, though, you may use [the "--mode" option](FAQ#can-i-make-shepherd-faster).
 
 
 ### Can I make Shepherd faster?
@@ -146,7 +146,7 @@ Yes, but not easily. When you install/configure Shepherd, it will ask you for a 
 
 Most of the time, users only require guide data for channels within their own region. But if you have a satellite dish or can otherwise receive channels from multiple regions, you might want Shepherd to collect data on these.
 
-The only 100% sure way to manage this is to run multiple independent versions of Shepherd, and feed their output files one at a time to your PVR (which can hopefully combine them). This is a little tricky, because Shepherd forcibly runs from ~/.shepherd/: you cannot change this, and the only workaround is to install and run it as a different users, or alter the HOME variable. See [the below FAQ for details](FAQ#CanIspecifydifferentconfigurationfilesforShepherdtouse).
+The only 100% sure way to manage this is to run multiple independent versions of Shepherd, and feed their output files one at a time to your PVR (which can hopefully combine them). This is a little tricky, because Shepherd forcibly runs from ~/.shepherd/: you cannot change this, and the only workaround is to install and run it as a different users, or alter the HOME variable. See [the below FAQ for details](FAQ#can-i-specify-different-configuration-files-for-shepherd-to-use).
 
 This is necessary because Shepherd and its grabbers use channel names to identify channels, and it will not distinguish between "Prime" in one region and "Prime" in another. Invoking Shepherd a second time with a different region code will cause it to see that it has Prime data cached from the first run and return that, rather than fetching the potentially unique data from the second region.
 
@@ -179,7 +179,7 @@ mv ~/.shepherd.1 ~/.shepherd
 ~/.shepherd/shepherd
 ```
 
-Multiple versions of Shepherd will produce multiple output.xmltv files, which you will need to pass to your PVR. In MythTV, for example, you should not use the default cron job (which invokes mythfilldatabase rather than Shepherd), but rather create your own cron jobs to run each instance of Shepherd, then feed their output to MythTV [as described here](Installation#Multiplesources).
+Multiple versions of Shepherd will produce multiple output.xmltv files, which you will need to pass to your PVR. In MythTV, for example, you should not use the default cron job (which invokes mythfilldatabase rather than Shepherd), but rather create your own cron jobs to run each instance of Shepherd, then feed their output to MythTV [as described here](Installation#multiple-sources).
 
 ### Some of my guide data looks wrong. How can I diagnose the problem?
 
@@ -240,7 +240,7 @@ Generally it's best to let Shepherd decide which grabbers to use, and in which o
 
 Additionally, Shepherd makes reasonably intelligent decisions about which grabbers it would be best to use, and in which order.
 
-If you have a general preference for speed over quality, or vice versa, you can control this via [the "--mode" option](FAQ#CanImakeShepherdfaster).
+If you have a general preference for speed over quality, or vice versa, you can control this via [the "--mode" option](FAQ#can-i-make-shepherd-faster).
 
 To specify an exact order for grabbers, use the "--grabwith <grabber/s>" option. Shepherd will run the specified grabber(s) first, then others as needed to fill remaining holes in the data. For example:
 ```
