@@ -239,7 +239,7 @@ sudo apt-get install libxml-simple-perl libalgorithm-diff-perl \
                      libgetopt-mixed-perl libdata-dumper-simple-perl libdate-manip-perl \
                      liblist-compare-perl libdatetime-format-strptime-perl \
                      libhtml-parser-perl libxml-dom-perl libgd-gd2-perl libarchive-zip-perl \
-                     libio-string-perl xmltv libdbi-perl libsort-versions-perl libjson-perl
+                     libio-string-perl xmltv libdbi-perl libsort-versions-perl libjson-perl libobject-tiny-perl
 ```
 
 *Xubuntu Jaunty alpha*: The Shepherd/MythTV.pm module also needs libclass-dbi-mysql-perl
