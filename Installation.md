@@ -280,7 +280,7 @@ If applicable, follow the distribution-specific instructions for [Debian-based](
 The following command should install the necessary packages:
 ```
 sudo apt-get install libxml-simple-perl libalgorithm-diff-perl \
-                     libgetopt-mixed-perl libdata-dumper-simple-perl libdate-manip-perl \
+                     libdata-dumper-simple-perl libdate-manip-perl \
                      liblist-compare-perl libdatetime-format-strptime-perl \
                      libhtml-parser-perl libxml-dom-perl libgd-gd2-perl libarchive-zip-perl \
                      libio-string-perl xmltv libdbi-perl libsort-versions-perl libjson-perl libobject-tiny-perl
